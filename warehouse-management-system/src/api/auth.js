@@ -1,0 +1,33 @@
+import request from './request'
+
+/**
+ * 用户登录
+ * @param {Object} data - 登录信息 { username, password }
+ */
+export function login(data) {
+  return request({
+    url: '/auth/login',
+    method: 'post',
+    data
+  })
+}
+
+/**
+ * 用户登出
+ */
+export function logout() {
+  return request({
+    url: '/auth/logout',
+    method: 'post'
+  })
+}
+
+/**
+ * 获取当前用户信息
+ */
+export function getUserInfo() {
+  return request({
+    url: '/auth/userinfo',
+    method: 'get'
+  })
+}
