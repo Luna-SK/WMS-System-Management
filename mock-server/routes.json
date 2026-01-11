@@ -1,0 +1,15 @@
+{
+  "/v1/auth/login": "/login",
+  "/v1/auth/logout": "/logout",
+  "/v1/auth/userinfo": "/userinfo",
+  "/v1/materials*": "/materials$1",
+  "/v1/stocks*": "/stocks$1",
+  "/v1/stock-in*": "/stockIn$1",
+  "/v1/stock-out*": "/stockOut$1",
+  "/v1/warehouses*": "/warehouses$1",
+  "/v1/statistics/dashboard": "/dashboardStats",
+  "/v1/statistics/warning": "/warningList",
+  "/v1/statistics/distribution": "/stockDistribution",
+  "/v1/statistics/trend": "/stockTrend",
+  "/v1/statistics/top": "/topMaterials"
+}

@@ -1,0 +1,105 @@
+{
+  "materials": [
+    { "id": 1, "code": "M001", "name": "螺丝钉M8", "specification": "M8*20", "unit": "个", "category": "原材料", "price": 0.5, "remark": "标准件" },
+    { "id": 2, "code": "M002", "name": "钢板", "specification": "5mm", "unit": "kg", "category": "原材料", "price": 5.2, "remark": "碳钢" },
+    { "id": 3, "code": "M003", "name": "不锈钢管", "specification": "DN25", "unit": "米", "category": "原材料", "price": 12.8, "remark": "304不锈钢" },
+    { "id": 4, "code": "M004", "name": "铝板", "specification": "3mm", "unit": "kg", "category": "原材料", "price": 8.5, "remark": "6061铝合金" },
+    { "id": 5, "code": "M005", "name": "铜线", "specification": "2.5mm²", "unit": "米", "category": "原材料", "price": 1.2, "remark": "纯铜" },
+    { "id": 6, "code": "M006", "name": "塑料件", "specification": "ABS-100", "unit": "个", "category": "半成品", "price": 3.5, "remark": "注塑成型" },
+    { "id": 7, "code": "M007", "name": "橡胶圈", "specification": "O型-20", "unit": "个", "category": "原材料", "price": 0.8, "remark": "NBR材质" },
+    { "id": 8, "code": "M008", "name": "轴承", "specification": "6200", "unit": "套", "category": "半成品", "price": 15.0, "remark": "深沟球轴承" },
+    { "id": 9, "code": "M009", "name": "电机", "specification": "220V-750W", "unit": "台", "category": "半成品", "price": 280.0, "remark": "单相异步电机" },
+    { "id": 10, "code": "M010", "name": "齿轮", "specification": "模数2", "unit": "个", "category": "半成品", "price": 18.5, "remark": "精密齿轮" },
+    { "id": 11, "code": "M011", "name": "控制器", "specification": "PLC-200", "unit": "台", "category": "成品", "price": 1200.0, "remark": "可编程控制器" },
+    { "id": 12, "code": "M012", "name": "传感器", "specification": "接近式", "unit": "个", "category": "半成品", "price": 45.0, "remark": "NPN型" },
+    { "id": 13, "code": "M013", "name": "液压缸", "specification": "φ50*200", "unit": "套", "category": "成品", "price": 350.0, "remark": "标准液压缸" },
+    { "id": 14, "code": "M014", "name": "阀门", "specification": "DN50", "unit": "个", "category": "成品", "price": 120.0, "remark": "截止阀" },
+    { "id": 15, "code": "M015", "name": "泵", "specification": "1.5kW", "unit": "台", "category": "成品", "price": 680.0, "remark": "离心泵" },
+    { "id": 16, "code": "M016", "name": "螺母M8", "specification": "M8", "unit": "个", "category": "原材料", "price": 0.3, "remark": "标准件" },
+    { "id": 17, "code": "M017", "name": "垫片", "specification": "φ8", "unit": "个", "category": "原材料", "price": 0.1, "remark": "平垫" },
+    { "id": 18, "code": "M018", "name": "弹簧", "specification": "压缩弹簧", "unit": "个", "category": "原材料", "price": 2.5, "remark": "碳钢材质" },
+    { "id": 19, "code": "M019", "name": "密封圈", "specification": "NBR-30", "unit": "个", "category": "原材料", "price": 1.5, "remark": "耐油密封" },
+    { "id": 20, "code": "M020", "name": "连接器", "specification": "插接式", "unit": "套", "category": "半成品", "price": 8.0, "remark": "电气连接" }
+  ],
+  "stocks": [
+    { "id": 1, "materialId": 1, "materialName": "螺丝钉M8", "materialCode": "M001", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 50, "minStock": 100, "maxStock": 1000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 2, "materialId": 2, "materialName": "钢板", "materialCode": "M002", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 500, "minStock": 50, "maxStock": 1000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 3, "materialId": 3, "materialName": "不锈钢管", "materialCode": "M003", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 15, "minStock": 20, "maxStock": 500, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 4, "materialId": 4, "materialName": "铝板", "materialCode": "M004", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 30, "minStock": 50, "maxStock": 800, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 5, "materialId": 5, "materialName": "铜线", "materialCode": "M005", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 800, "minStock": 100, "maxStock": 1000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 6, "materialId": 6, "materialName": "塑料件", "materialCode": "M006", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 1200, "minStock": 200, "maxStock": 2000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 7, "materialId": 7, "materialName": "橡胶圈", "materialCode": "M007", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 450, "minStock": 300, "maxStock": 1500, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 8, "materialId": 8, "materialName": "轴承", "materialCode": "M008", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 80, "minStock": 50, "maxStock": 300, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 9, "materialId": 9, "materialName": "电机", "materialCode": "M009", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 25, "minStock": 10, "maxStock": 100, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 10, "materialId": 10, "materialName": "齿轮", "materialCode": "M010", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 150, "minStock": 80, "maxStock": 500, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 11, "materialId": 11, "materialName": "控制器", "materialCode": "M011", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 20, "minStock": 5, "maxStock": 50, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 12, "materialId": 12, "materialName": "传感器", "materialCode": "M012", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 35, "minStock": 40, "maxStock": 200, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 13, "materialId": 16, "materialName": "螺母M8", "materialCode": "M016", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 40, "minStock": 100, "maxStock": 1000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 14, "materialId": 17, "materialName": "垫片", "materialCode": "M017", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 60, "minStock": 200, "maxStock": 2000, "updateTime": "2026-01-11T14:30:00Z" },
+    { "id": 15, "materialId": 19, "materialName": "密封圈", "materialCode": "M019", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 25, "minStock": 50, "maxStock": 500, "updateTime": "2026-01-11T14:30:00Z" }
+  ],
+  "stockIn": [
+    { "id": 1, "inNo": "IN202601110001", "materialId": 1, "materialName": "螺丝钉M8", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 500, "price": 0.5, "inTime": "2026-01-11T10:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 2, "inNo": "IN202601110002", "materialId": 2, "materialName": "钢板", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 300, "price": 5.2, "inTime": "2026-01-11T11:30:00Z", "operator": "admin", "remark": "" },
+    { "id": 3, "inNo": "IN202601110003", "materialId": 3, "materialName": "不锈钢管", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 100, "price": 12.8, "inTime": "2026-01-11T13:00:00Z", "operator": "admin", "remark": "批量采购" },
+    { "id": 4, "inNo": "IN202601100001", "materialId": 4, "materialName": "铝板", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 200, "price": 8.5, "inTime": "2026-01-10T09:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 5, "inNo": "IN202601100002", "materialId": 5, "materialName": "铜线", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 1000, "price": 1.2, "inTime": "2026-01-10T14:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 6, "inNo": "IN202601100003", "materialId": 6, "materialName": "塑料件", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 1500, "price": 3.5, "inTime": "2026-01-10T15:00:00Z", "operator": "admin", "remark": "大批量采购" },
+    { "id": 7, "inNo": "IN202601090001", "materialId": 7, "materialName": "橡胶圈", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 600, "price": 0.8, "inTime": "2026-01-09T10:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 8, "inNo": "IN202601090002", "materialId": 8, "materialName": "轴承", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 100, "price": 15.0, "inTime": "2026-01-09T11:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 9, "inNo": "IN202601080001", "materialId": 9, "materialName": "电机", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 30, "price": 280.0, "inTime": "2026-01-08T09:30:00Z", "operator": "admin", "remark": "紧急采购" },
+    { "id": 10, "inNo": "IN202601080002", "materialId": 10, "materialName": "齿轮", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 200, "price": 18.5, "inTime": "2026-01-08T14:00:00Z", "operator": "admin", "remark": "" }
+  ],
+  "stockOut": [
+    { "id": 1, "outNo": "OUT202601110001", "materialId": 1, "materialName": "螺丝钉M8", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 200, "price": 0.5, "outTime": "2026-01-11T12:00:00Z", "operator": "admin", "remark": "生产领用" },
+    { "id": 2, "outNo": "OUT202601110002", "materialId": 2, "materialName": "钢板", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 100, "price": 5.2, "outTime": "2026-01-11T14:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 3, "outNo": "OUT202601100001", "materialId": 3, "materialName": "不锈钢管", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 50, "price": 12.8, "outTime": "2026-01-10T10:00:00Z", "operator": "admin", "remark": "项目使用" },
+    { "id": 4, "outNo": "OUT202601100002", "materialId": 5, "materialName": "铜线", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 300, "price": 1.2, "outTime": "2026-01-10T15:30:00Z", "operator": "admin", "remark": "" },
+    { "id": 5, "outNo": "OUT202601090001", "materialId": 6, "materialName": "塑料件", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 400, "price": 3.5, "outTime": "2026-01-09T13:00:00Z", "operator": "admin", "remark": "生产线领用" },
+    { "id": 6, "outNo": "OUT202601090002", "materialId": 7, "materialName": "橡胶圈", "warehouseId": 1, "warehouseName": "主仓库", "quantity": 180, "price": 0.8, "outTime": "2026-01-09T15:00:00Z", "operator": "admin", "remark": "" },
+    { "id": 7, "outNo": "OUT202601080001", "materialId": 8, "materialName": "轴承", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 25, "price": 15.0, "outTime": "2026-01-08T11:00:00Z", "operator": "admin", "remark": "设备维修" },
+    { "id": 8, "outNo": "OUT202601080002", "materialId": 10, "materialName": "齿轮", "warehouseId": 2, "warehouseName": "副仓库", "quantity": 60, "price": 18.5, "outTime": "2026-01-08T16:00:00Z", "operator": "admin", "remark": "" }
+  ],
+  "warehouses": [
+    { "id": 1, "code": "WH001", "name": "主仓库", "address": "北京市朝阳区XX街道XX号", "manager": "张三" },
+    { "id": 2, "code": "WH002", "name": "副仓库", "address": "北京市海淀区XX街道XX号", "manager": "李四" },
+    { "id": 3, "code": "WH003", "name": "备用仓库", "address": "北京市丰台区XX街道XX号", "manager": "王五" }
+  ],
+  "dashboardStats": {
+    "totalMaterials": 156,
+    "totalStock": 8520,
+    "todayStockIn": 320,
+    "todayStockOut": 180
+  },
+  "warningList": [
+    { "id": 1, "materialName": "螺丝钉M8", "materialCode": "M001", "warehouseName": "主仓库", "quantity": 50, "minStock": 100 },
+    { "id": 3, "materialName": "不锈钢管", "materialCode": "M003", "warehouseName": "主仓库", "quantity": 15, "minStock": 20 },
+    { "id": 4, "materialName": "铝板", "materialCode": "M004", "warehouseName": "副仓库", "quantity": 30, "minStock": 50 }
+  ],
+  "stockDistribution": [
+    { "name": "原材料", "value": 1048 },
+    { "name": "半成品", "value": 735 },
+    { "name": "成品", "value": 580 }
+  ],
+  "stockTrend": {
+    "dates": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+    "stockIn": [320, 280, 450, 380, 420, 350, 400, 380, 450, 420, 380, 400],
+    "stockOut": [180, 220, 190, 280, 250, 200, 230, 260, 210, 240, 220, 250]
+  },
+  "topMaterials": {
+    "topIn": [
+      { "name": "螺丝钉M8", "value": 500 },
+      { "name": "钢板5mm", "value": 450 },
+      { "name": "不锈钢管", "value": 400 },
+      { "name": "铝板", "value": 380 },
+      { "name": "铜线", "value": 350 }
+    ],
+    "topOut": [
+      { "name": "螺丝钉M8", "value": 280 },
+      { "name": "钢板5mm", "value": 260 },
+      { "name": "不锈钢管", "value": 240 },
+      { "name": "铝板", "value": 220 },
+      { "name": "铜线", "value": 200 }
+    ]
+  }
+}

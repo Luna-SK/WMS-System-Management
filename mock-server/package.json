@@ -1,0 +1,15 @@
+{
+  "name": "warehouse-mock-server",
+  "version": "1.0.0",
+  "description": "Mock backend server for warehouse management system",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000 --routes routes.json --middlewares middleware.js",
+    "dev": "json-server --watch db.json --port 3000 --routes routes.json --middlewares middleware.js"
+  },
+  "keywords": ["mock", "json-server"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}

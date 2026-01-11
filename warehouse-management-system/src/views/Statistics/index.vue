@@ -15,6 +15,8 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="fetchData">刷新数据</el-button>
+          <el-button :icon="Download" @click="handleExportImage">导出为图片</el-button>
+          <el-button :icon="Document" @click="handleExportHTML">导出为HTML</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -59,8 +61,11 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { Download, Document } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import { getStockDistribution, getStockTrend, getTopMaterials } from '@/api/statistics'
+import { generateInteractiveHTML, downloadHTML } from '@/utils/chartExport'
 
 const dateRange = ref([])
 const stockChartRef = ref(null)
@@ -181,6 +186,104 @@ const fetchData = async () => {
     // 更新图表数据...
   } catch (error) {
     console.error('获取统计数据失败:', error)
+  }
+}
+
+// 导出为高清图片
+const handleExportImage = () => {
+  try {
+    const now = new Date()
+    const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+
+    const scale = 3
+    const chartWidth = 1200
+    const chartHeight = 600
+    const padding = 60
+    const titleHeight = 80
+
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+
+    canvas.width = (chartWidth * 2 + padding * 3) * scale
+    canvas.height = (chartHeight * 2 + padding * 3 + titleHeight * 2) * scale
+
+    ctx.scale(scale, scale)
+
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale)
+
+    ctx.fillStyle = '#333333'
+    ctx.font = 'bold 32px Arial'
+    ctx.textAlign = 'center'
+
+    const charts = [
+      { chart: stockChart, title: '库存分布', x: padding, y: padding },
+      { chart: trendChart, title: '出入库趋势', x: padding * 2 + chartWidth, y: padding },
+      { chart: topInChart, title: 'TOP10入库物料', x: padding, y: padding * 2 + chartHeight + titleHeight },
+      { chart: topOutChart, title: 'TOP10出库物料', x: padding * 2 + chartWidth, y: padding * 2 + chartHeight + titleHeight }
+    ]
+
+    let loadedCount = 0
+    const totalCharts = charts.length
+
+    charts.forEach(({ chart, title, x, y }) => {
+      if (!chart) return
+
+      ctx.fillText(title, x + chartWidth / 2, y + 45)
+
+      const chartUrl = chart.getDataURL({
+        type: 'png',
+        pixelRatio: 4,
+        backgroundColor: '#fff'
+      })
+
+      const img = new Image()
+      img.src = chartUrl
+
+      img.onload = () => {
+        ctx.imageSmoothingEnabled = true
+        ctx.imageSmoothingQuality = 'high'
+        ctx.drawImage(img, x, y + titleHeight, chartWidth, chartHeight)
+
+        loadedCount++
+
+        if (loadedCount === totalCharts) {
+          const finalUrl = canvas.toDataURL('image/png', 1.0)
+          const link = document.createElement('a')
+          link.href = finalUrl
+          link.download = `数据统计报表-${dateStr}.png`
+          link.click()
+          ElMessage.success('图片导出成功')
+        }
+      }
+    })
+  } catch (error) {
+    console.error('导出失败:', error)
+    ElMessage.error('图片导出失败')
+  }
+}
+
+// 导出为HTML
+const handleExportHTML = () => {
+  try {
+    const now = new Date()
+    const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+
+    const chartOptions = [
+      { title: '库存分布', option: stockChart.getOption() },
+      { title: '出入库趋势', option: trendChart.getOption() },
+      { title: 'TOP10入库物料', option: topInChart.getOption() },
+      { title: 'TOP10出库物料', option: topOutChart.getOption() }
+    ]
+
+    const htmlContent = generateInteractiveHTML(chartOptions)
+    const filename = `数据统计报表-${dateStr}.html`
+
+    downloadHTML(htmlContent, filename)
+    ElMessage.success('HTML报表导出成功，双击文件即可在浏览器中打开')
+  } catch (error) {
+    console.error('HTML导出失败:', error)
+    ElMessage.error('HTML导出失败')
   }
 }
 

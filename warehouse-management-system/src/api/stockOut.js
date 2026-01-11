@@ -1,61 +1,61 @@
 import request from './request'
 
 /**
- * 获取出库单列表
- * @param {Object} params - 查询参数 { page, size, keyword, startDate, endDate, materialId, warehouseId }
+ * 获取出库列表
+ * @param {Object} params - 查询参数 { page, size, keyword, startTime, endTime }
  */
 export function getStockOutList(params) {
   return request({
-    url: '/stock-out',
+    url: '/v1/stock-out',
     method: 'get',
     params
   })
 }
 
 /**
- * 获取出库单详情
- * @param {Number} id - 出库单ID
+ * 获取出库详情
+ * @param {Number} id - 出库ID
  */
 export function getStockOutDetail(id) {
   return request({
-    url: `/stock-out/${id}`,
+    url: `/v1/stock-out/${id}`,
     method: 'get'
   })
 }
 
 /**
- * 创建出库单
- * @param {Object} data - 出库单信息
+ * 新增出库
+ * @param {Object} data - 出库信息
  */
 export function createStockOut(data) {
   return request({
-    url: '/stock-out',
+    url: '/v1/stock-out',
     method: 'post',
     data
   })
 }
 
 /**
- * 修改出库单
- * @param {Number} id - 出库单ID
- * @param {Object} data - 出库单信息
+ * 删除出库记录
+ * @param {Number} id - 出库ID
  */
-export function updateStockOut(id, data) {
+export function deleteStockOut(id) {
   return request({
-    url: `/stock-out/${id}`,
-    method: 'put',
-    data
+    url: `/v1/stock-out/${id}`,
+    method: 'delete'
   })
 }
 
 /**
- * 删除出库单
- * @param {Number} id - 出库单ID
+ * 导出出库数据
+ * @param {Object} params - 查询参数
  */
-export function deleteStockOut(id) {
+export function exportStockOut(params) {
   return request({
-    url: `/stock-out/${id}`,
-    method: 'delete'
+    url: '/v1/stock-out/export',
+    method: 'get',
+    params,
+    responseType: 'blob'
   })
 }
 
@@ -64,7 +64,7 @@ export function deleteStockOut(id) {
  */
 export function generateStockOutNo() {
   return request({
-    url: '/stock-out/generate-no',
+    url: '/v1/stock-out/generate-no',
     method: 'get'
   })
 }
@@ -75,22 +75,9 @@ export function generateStockOutNo() {
  */
 export function checkStock(data) {
   return request({
-    url: '/stock-out/check-stock',
+    url: '/v1/stock-out/check-stock',
     method: 'post',
     data
-  })
-}
-
-/**
- * 导出出库数据
- * @param {Object} params - 查询参数
- */
-export function exportStockOut(params) {
-  return request({
-    url: '/stock-out/export',
-    method: 'get',
-    params,
-    responseType: 'blob'
   })
 }
 
@@ -100,7 +87,7 @@ export function exportStockOut(params) {
  */
 export function getStockOutStatistics(params) {
   return request({
-    url: '/stock-out/statistics',
+    url: '/v1/stock-out/statistics',
     method: 'get',
     params
   })

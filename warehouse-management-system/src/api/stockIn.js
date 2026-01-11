@@ -1,71 +1,48 @@
 import request from './request'
 
 /**
- * 获取入库单列表
- * @param {Object} params - 查询参数 { page, size, keyword, startDate, endDate, materialId, warehouseId }
+ * 获取入库列表
+ * @param {Object} params - 查询参数 { page, size, keyword, startTime, endTime }
  */
 export function getStockInList(params) {
   return request({
-    url: '/stock-in',
+    url: '/v1/stock-in',
     method: 'get',
     params
   })
 }
 
 /**
- * 获取入库单详情
- * @param {Number} id - 入库单ID
+ * 获取入库详情
+ * @param {Number} id - 入库ID
  */
 export function getStockInDetail(id) {
   return request({
-    url: `/stock-in/${id}`,
+    url: `/v1/stock-in/${id}`,
     method: 'get'
   })
 }
 
 /**
- * 创建入库单
- * @param {Object} data - 入库单信息
+ * 新增入库
+ * @param {Object} data - 入库信息
  */
 export function createStockIn(data) {
   return request({
-    url: '/stock-in',
+    url: '/v1/stock-in',
     method: 'post',
     data
   })
 }
 
 /**
- * 修改入库单
- * @param {Number} id - 入库单ID
- * @param {Object} data - 入库单信息
- */
-export function updateStockIn(id, data) {
-  return request({
-    url: `/stock-in/${id}`,
-    method: 'put',
-    data
-  })
-}
-
-/**
- * 删除入库单
- * @param {Number} id - 入库单ID
+ * 删除入库记录
+ * @param {Number} id - 入库ID
  */
 export function deleteStockIn(id) {
   return request({
-    url: `/stock-in/${id}`,
+    url: `/v1/stock-in/${id}`,
     method: 'delete'
-  })
-}
-
-/**
- * 生成入库单号
- */
-export function generateStockInNo() {
-  return request({
-    url: '/stock-in/generate-no',
-    method: 'get'
   })
 }
 
@@ -75,10 +52,20 @@ export function generateStockInNo() {
  */
 export function exportStockIn(params) {
   return request({
-    url: '/stock-in/export',
+    url: '/v1/stock-in/export',
     method: 'get',
     params,
     responseType: 'blob'
+  })
+}
+
+/**
+ * 生成入库单号
+ */
+export function generateStockInNo() {
+  return request({
+    url: '/v1/stock-in/generate-no',
+    method: 'get'
   })
 }
 
@@ -88,7 +75,7 @@ export function exportStockIn(params) {
  */
 export function getStockInStatistics(params) {
   return request({
-    url: '/stock-in/statistics',
+    url: '/v1/stock-in/statistics',
     method: 'get',
     params
   })

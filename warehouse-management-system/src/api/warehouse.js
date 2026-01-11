@@ -6,19 +6,9 @@ import request from './request'
  */
 export function getWarehouseList(params) {
   return request({
-    url: '/warehouses',
+    url: '/v1/warehouses',
     method: 'get',
     params
-  })
-}
-
-/**
- * 获取所有仓库（不分页）
- */
-export function getAllWarehouses() {
-  return request({
-    url: '/warehouses/all',
-    method: 'get'
   })
 }
 
@@ -28,18 +18,18 @@ export function getAllWarehouses() {
  */
 export function getWarehouseDetail(id) {
   return request({
-    url: `/warehouses/${id}`,
+    url: `/v1/warehouses/${id}`,
     method: 'get'
   })
 }
 
 /**
- * 创建仓库
+ * 新增仓库
  * @param {Object} data - 仓库信息
  */
 export function createWarehouse(data) {
   return request({
-    url: '/warehouses',
+    url: '/v1/warehouses',
     method: 'post',
     data
   })
@@ -52,7 +42,7 @@ export function createWarehouse(data) {
  */
 export function updateWarehouse(id, data) {
   return request({
-    url: `/warehouses/${id}`,
+    url: `/v1/warehouses/${id}`,
     method: 'put',
     data
   })
@@ -64,7 +54,17 @@ export function updateWarehouse(id, data) {
  */
 export function deleteWarehouse(id) {
   return request({
-    url: `/warehouses/${id}`,
+    url: `/v1/warehouses/${id}`,
     method: 'delete'
+  })
+}
+
+/**
+ * 获取所有仓库（不分页）
+ */
+export function getAllWarehouses() {
+  return request({
+    url: '/v1/warehouses/all',
+    method: 'get'
   })
 }

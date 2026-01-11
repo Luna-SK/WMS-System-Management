@@ -12,7 +12,7 @@
           />
         </el-form-item>
         <el-form-item label="物料类别">
-          <el-select v-model="searchForm.category" placeholder="请选择类别" clearable>
+          <el-select v-model="searchForm.category" placeholder="请选择类别" clearable style="width: 150px">
             <el-option label="原材料" value="原材料" />
             <el-option label="半成品" value="半成品" />
             <el-option label="成品" value="成品" />
@@ -214,7 +214,11 @@ const fetchData = async () => {
     const params = {
       page: pagination.page,
       size: pagination.size,
-      ...searchForm
+      keyword: searchForm.keyword
+    }
+    // 只有当category有值时才传递
+    if (searchForm.category) {
+      params.category = searchForm.category
     }
     const res = await getMaterialList(params)
     tableData.value = res.data.list || res.data.records || []

@@ -6,7 +6,7 @@ import request from './request'
  */
 export function getMaterialList(params) {
   return request({
-    url: '/materials',
+    url: '/v1/materials',
     method: 'get',
     params
   })
@@ -18,7 +18,7 @@ export function getMaterialList(params) {
  */
 export function getMaterialDetail(id) {
   return request({
-    url: `/materials/${id}`,
+    url: `/v1/materials/${id}`,
     method: 'get'
   })
 }
@@ -29,7 +29,7 @@ export function getMaterialDetail(id) {
  */
 export function createMaterial(data) {
   return request({
-    url: '/materials',
+    url: '/v1/materials',
     method: 'post',
     data
   })
@@ -42,7 +42,7 @@ export function createMaterial(data) {
  */
 export function updateMaterial(id, data) {
   return request({
-    url: `/materials/${id}`,
+    url: `/v1/materials/${id}`,
     method: 'put',
     data
   })
@@ -54,7 +54,7 @@ export function updateMaterial(id, data) {
  */
 export function deleteMaterial(id) {
   return request({
-    url: `/materials/${id}`,
+    url: `/v1/materials/${id}`,
     method: 'delete'
   })
 }
@@ -65,7 +65,7 @@ export function deleteMaterial(id) {
  */
 export function batchDeleteMaterial(ids) {
   return request({
-    url: '/materials/batch',
+    url: '/v1/materials/batch',
     method: 'delete',
     data: { ids }
   })
@@ -77,7 +77,7 @@ export function batchDeleteMaterial(ids) {
  */
 export function exportMaterials(params) {
   return request({
-    url: '/materials/export',
+    url: '/v1/materials/export',
     method: 'get',
     params,
     responseType: 'blob'

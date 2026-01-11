@@ -2,11 +2,11 @@ import request from './request'
 
 /**
  * 获取库存列表
- * @param {Object} params - 查询参数 { page, size, materialId, warehouseId, keyword }
+ * @param {Object} params - 查询参数 { page, size, keyword, warehouseId }
  */
 export function getStockList(params) {
   return request({
-    url: '/stocks',
+    url: '/v1/stocks',
     method: 'get',
     params
   })
@@ -18,42 +18,7 @@ export function getStockList(params) {
  */
 export function getStockDetail(id) {
   return request({
-    url: `/stocks/${id}`,
-    method: 'get'
-  })
-}
-
-/**
- * 修改库存
- * @param {Number} id - 库存ID
- * @param {Object} data - 库存信息
- */
-export function updateStock(id, data) {
-  return request({
-    url: `/stocks/${id}`,
-    method: 'put',
-    data
-  })
-}
-
-/**
- * 获取库存预警列表
- * @param {Object} params - 查询参数
- */
-export function getStockWarningList(params) {
-  return request({
-    url: '/stocks/warning',
-    method: 'get',
-    params
-  })
-}
-
-/**
- * 获取库存统计
- */
-export function getStockStatistics() {
-  return request({
-    url: '/stocks/statistics',
+    url: `/v1/stocks/${id}`,
     method: 'get'
   })
 }
@@ -64,9 +29,31 @@ export function getStockStatistics() {
  */
 export function exportStocks(params) {
   return request({
-    url: '/stocks/export',
+    url: '/v1/stocks/export',
     method: 'get',
     params,
     responseType: 'blob'
+  })
+}
+
+/**
+ * 获取库存预警列表
+ * @param {Object} params - 查询参数
+ */
+export function getStockWarningList(params) {
+  return request({
+    url: '/v1/stocks/warning',
+    method: 'get',
+    params
+  })
+}
+
+/**
+ * 获取库存统计
+ */
+export function getStockStatistics() {
+  return request({
+    url: '/v1/stocks/statistics',
+    method: 'get'
   })
 }

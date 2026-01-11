@@ -6,7 +6,7 @@
           <el-input v-model="searchForm.keyword" placeholder="请输入物料名称" clearable />
         </el-form-item>
         <el-form-item label="仓库">
-          <el-select v-model="searchForm.warehouseId" placeholder="请选择仓库" clearable>
+          <el-select v-model="searchForm.warehouseId" placeholder="请选择仓库" clearable style="width: 150px">
             <el-option label="主仓库" :value="1" />
             <el-option label="副仓库" :value="2" />
           </el-select>

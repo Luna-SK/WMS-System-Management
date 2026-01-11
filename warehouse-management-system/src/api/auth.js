@@ -6,7 +6,7 @@ import request from './request'
  */
 export function login(data) {
   return request({
-    url: '/auth/login',
+    url: '/v1/auth/login',
     method: 'post',
     data
   })
@@ -17,7 +17,7 @@ export function login(data) {
  */
 export function logout() {
   return request({
-    url: '/auth/logout',
+    url: '/v1/auth/logout',
     method: 'post'
   })
 }
@@ -27,7 +27,7 @@ export function logout() {
  */
 export function getUserInfo() {
   return request({
-    url: '/auth/userinfo',
+    url: '/v1/auth/userinfo',
     method: 'get'
   })
 }
